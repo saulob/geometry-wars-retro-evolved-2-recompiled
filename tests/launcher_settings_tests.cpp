@@ -135,6 +135,7 @@ void RegisterGameDefaults(FakeCvars& cvars) {
   cvars.Register(kBloomKey, "original");
   cvars.Register(kKeyboardKey, "true");
   cvars.Register(kVibrationKey, kVibrationDefault ? "true" : "false");
+  cvars.Register(kOptionsComboKey, kOptionsComboDefault ? "true" : "false");
   cvars.Register(kFrameRateKey, std::to_string(kFrameRateDefault));
   cvars.Register(kLauncherXKey, "0");
   cvars.Register(kLauncherYKey, "0");
@@ -516,6 +517,38 @@ void TestRenderResolutionSetting() {
   CHECK(settings.Get(kShowResolutionKey) == "false");
   CHECK(settings.Save());
   CHECK(ReadText(file).find("gw2_show_render_resolution = false") != std::string::npos);
+}
+
+void TestOptionsComboSetting() {
+  Section("options menu controller shortcut");
+  CHECK(kOptionsComboDefault);
+  CHECK(std::string_view(kOptionsComboKey) == "gw2_options_menu_combo");
+  bool managed = false;
+  for (const ManagedSetting& setting : ManagedSettings()) {
+    managed = managed || setting.key == kOptionsComboKey;
+  }
+  CHECK(managed);
+
+  const fs::path dir = FreshDir("options_combo");
+  const fs::path file = LauncherSettingsPath(dir);
+  FakeCvars cvars;
+  RegisterGameDefaults(cvars);
+  GameSettings settings(cvars, file, dir / "missing.toml");
+  settings.Capture();
+  settings.MarkWindowCreated();
+  CHECK(settings.GetBool(kOptionsComboKey, false));
+
+  settings.SetBool(kOptionsComboKey, false);
+  CHECK(!settings.WindowChanged());
+  CHECK(!settings.Apply());
+  CHECK(cvars.values[kOptionsComboKey] == "false");
+  CHECK(settings.Save());
+  CHECK(ReadText(file).find("gw2_options_menu_combo = false") != std::string::npos);
+
+  settings.ResetToDefaults();
+  CHECK(settings.GetBool(kOptionsComboKey, false));
+  CHECK(settings.Save());
+  CHECK(ReadText(file).find("gw2_options_menu_combo = true") != std::string::npos);
 }
 
 void TestFrameCounterSetting() {
@@ -1379,6 +1412,7 @@ int main() {
   TestFrameRateSetting();
   TestRenderResolutionSetting();
   TestFrameCounterSetting();
+  TestOptionsComboSetting();
   TestUnlockAllGameModesSetting();
   TestFrameLimitSetting();
   TestBloomSetting();

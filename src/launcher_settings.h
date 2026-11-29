@@ -52,6 +52,9 @@ inline constexpr bool kHdrDebugViewDefault = false;
 inline constexpr char kKeyboardKey[] = "mnk_mode";
 inline constexpr char kVibrationKey[] = "gw2_vibration";
 inline constexpr bool kVibrationDefault = false;
+// L3 + R3 together opens and closes the in-game Options menu. Off leaves both buttons to the game; F1 still works.
+inline constexpr char kOptionsComboKey[] = "gw2_options_menu_combo";
+inline constexpr bool kOptionsComboDefault = true;
 inline constexpr char kShowFpsKey[] = "gw2_show_fps";
 inline constexpr bool kShowFpsDefault = true;
 inline constexpr char kShowResolutionKey[] = "gw2_show_render_resolution";

@@ -11,6 +11,7 @@
 
 #include "achievements_overlay_rules.h"
 #include "guest_memory.h"
+#include "launcher_cvars.h"
 #include "options_menu_rules.h"
 
 REXCVAR_DEFINE_BOOL(gw2_local_live, true, "Geometry Wars",
@@ -69,8 +70,10 @@ void FilterGuestInput(PPCContext& ctx, uint8_t* base, uint32_t user, uint32_t st
   if (!state || ctx.r3.u32 != 0) return;
   uint16_t buttons = LoadBE16(base, state + kInputStateGamepadOffset);
   if (user < std::size(g_options_combo)) {
-    if (g_options_combo[user].Poll(buttons) && g_bridge.toggle_options) g_bridge.toggle_options();
-    if (g_options_combo[user].held()) {
+    // Polled even when the shortcut is off, so turning it on while the pair is held never opens the menu.
+    const bool combo_enabled = REXCVAR_GET(gw2_options_menu_combo);
+    if (g_options_combo[user].Poll(buttons) && combo_enabled && g_bridge.toggle_options) g_bridge.toggle_options();
+    if (combo_enabled && g_options_combo[user].held()) {
       // The game never sees the pair that opens or closes the menu.
       buttons &= uint16_t(~kOptionsMenuButtons);
       StoreBE<uint16_t>(base, state + kInputStateGamepadOffset, buttons);

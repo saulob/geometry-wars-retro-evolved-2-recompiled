@@ -170,6 +170,9 @@ std::vector<Page> BuildPages(const GameSettings& settings) {
 
   Page controls{std::string(PageName(PageId::kControls)), {}};
   controls.rows.push_back(BoolRow("Vibration", "Controller rumble.", kVibrationKey, kVibrationDefault, "Off", "On"));
+  controls.rows.push_back(BoolRow("Options menu controller shortcut",
+                                  "L3 + R3 opens and closes this menu. F1 always works.", kOptionsComboKey,
+                                  kOptionsComboDefault, "Off", "On"));
   controls.rows.push_back(
       BoolRow("Keyboard", "Keyboard and mouse controller emulation.", kKeyboardKey, true, "Off", "On"));
   controls.note = "Keyboard remapping is launcher-only.";
@@ -322,9 +325,12 @@ class OptionsMenuDialog final : public rex::ui::ImGuiDialog {
   static bool Pressed(ImGuiKey key, bool repeat = false) { return ImGui::IsKeyPressed(key, repeat); }
 
   // The L3 + R3 that opened the menu is usually still held when the first frame draws: the pair closes the menu
-  // only once a poll has found a connected pad with both released.
+  // only once a poll has found a connected pad with both released. With the shortcut turned off the pair never
+  // closes it.
   void HandleInput() {
-    const bool combo_down = gamepad_.Held(ImGuiKey_GamepadL3) && gamepad_.Held(ImGuiKey_GamepadR3);
+    const bool combo_enabled = g_host.settings->GetBool(kOptionsComboKey, kOptionsComboDefault);
+    const bool combo_down =
+        combo_enabled && gamepad_.Held(ImGuiKey_GamepadL3) && gamepad_.Held(ImGuiKey_GamepadR3);
     if (gamepad_.AnyConnected() && !gamepad_.Held(ImGuiKey_GamepadL3) && !gamepad_.Held(ImGuiKey_GamepadR3)) {
       combo_released_ = true;
     }

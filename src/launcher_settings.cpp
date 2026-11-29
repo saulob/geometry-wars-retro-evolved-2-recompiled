@@ -50,6 +50,7 @@ std::vector<ManagedSetting> BuildManagedSettings() {
       {kHdrDebugViewKey, ValueKind::kBool},
       {kKeyboardKey, ValueKind::kBool},
       {kVibrationKey, ValueKind::kBool},
+      {kOptionsComboKey, ValueKind::kBool},
       {kFrameRateKey, ValueKind::kInt},
       {kShowFpsKey, ValueKind::kBool},
       {kShowResolutionKey, ValueKind::kBool},

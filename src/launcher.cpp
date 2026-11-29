@@ -712,6 +712,9 @@ class LauncherDialog final : public rex::ui::ImGuiDialog {
     ui.Toggle("Keyboard", "Use the keyboard for gameplay controls together with the controller.", kKeyboardKey,
               true, "Off", "On");
     ui.Toggle("Vibration", "Controller rumble.", kVibrationKey, kVibrationDefault, "Off", "On");
+    ui.Toggle("Options menu controller shortcut",
+              "Press L3 + R3 together to open the in-game Options menu. F1 always works.", kOptionsComboKey,
+              kOptionsComboDefault, "Off", "On");
     if (ui.ConfirmRow("Keyboard defaults", "Puts the keyboard controls back to their standard layout.",
                       "Reset to defaults", "Put every key back to its default?", "Reset")) {
       ResetKeyboardDefaults(ui.settings());

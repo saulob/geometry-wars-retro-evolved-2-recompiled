@@ -381,6 +381,11 @@ void TestAchievementsOverlayWiring() {
   CHECK(Count(live, "g_gate.Poll(user, buttons, thumb_y)") == 1);
   CHECK(Count(live, "g_bridge.close_achievements()") == 1);
   CHECK(Count(live, "buttons & ~kXinputButtonB") == 1);
+  // The L3 + R3 shortcut follows its setting in the hook and in the open menu.
+  CHECK(Count(live, "REXCVAR_GET(gw2_options_menu_combo)") == 1);
+  CHECK(Count(live, "combo_enabled && g_bridge.toggle_options") == 1);
+  CHECK(Count(live, "combo_enabled && g_options_combo[user].held()") == 1);
+  CHECK(Count(ReadSource("options_menu.cpp"), "GetBool(kOptionsComboKey, kOptionsComboDefault)") == 1);
   CHECK(Count(ReadSource("cheat_menu.cpp"), "live::AchievementsHoldInput()") == 1);
   CHECK(Count(ReadSource("cheat_menu.cpp"), "SetActiveCallback") == 0);
   CHECK(Count(ReadSource("geometry_wars_retro_evolved_2_app.h"), "SetActiveCallback(") == 1);
