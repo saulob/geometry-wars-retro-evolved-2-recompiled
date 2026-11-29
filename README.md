@@ -34,7 +34,7 @@ The details are in the [v0.6.1 release notes](.github/release-notes-v0.6.1.md). 
 - Automatic discrete-GPU preference on hybrid systems, and a more reliable Exit Game
 - Frame rate in the window title, and an in-game frame rate counter (**F2**)
 - Local profile and progression, local scores, offline leaderboards, and all 12 achievements (**F7** overlay), with no Xbox Live connection
-- An in-game Options menu (**F1**, or **L3 + R3** on a controller) with the launcher's own settings, alongside the launcher itself
+- An in-game Options menu (**F1**, or **L3 + R3** on a controller, which can be turned off on the Controls page) with the launcher's own settings, alongside the launcher itself
 - Cheats (Invincible, Infinite Shield, Infinite Bombs, Movement Speed, Add 100 Lives) and Unlock all game modes, set in the launcher or the in-game Options menu, or toggled in game with **F10**
 - Portable `user_data` folder next to the program, with automatic migration of v0.1.0 data
 - **F11** in the launcher and **F11** in the game are independent: the launcher's fullscreen never changes the game's Display mode
@@ -132,6 +132,7 @@ All cheats are Off by default. The launcher's Cheats page saves them and they ta
 ### Controls
 - Xbox controllers work without setup
 - **Keyboard**: enabled or disabled. When enabled, the keyboard and mouse emulate the controller, and the keys are listed on the page.
+- **Options menu controller shortcut**: On or Off. On (the default) lets **L3 + R3** open and close the in-game Options menu; Off leaves both stick clicks to the game. **F1** always opens the menu.
 - **Vibration**: Off or On (controller rumble). Off by default, with no strength setting. When On, the controller vibrates for bombs, deaths, respawns, game over, extra lives and bombs, shield hits, the King zone, Gravity Well explosions and overloads, and gate crossings. Windows has been tested with a physical controller; Linux and Steam Deck vibration has not been confirmed on real hardware yet.
 - Online multiplayer is not supported.
 

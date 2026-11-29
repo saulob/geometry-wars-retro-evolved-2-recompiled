@@ -152,12 +152,13 @@ The game side of each cheat is in [cheats.md](cheats.md).
 
 ## Options menu
 
-**F1**, or **L3 + R3** (both sticks pressed in on a controller the game reads), opens the in-game Options menu while playing: the launcher's own settings, read and written through the same `GameSettings` and player file, on the pages Display, Graphics, HDR (Windows only), Gameplay, Controls and Cheats. The same chord, **B** or **Escape** closes it.
+**F1**, or **L3 + R3** (both sticks pressed in on a controller the game reads, unless **Options menu controller shortcut** is Off on the Controls page), opens the in-game Options menu while playing: the launcher's own settings, read and written through the same `GameSettings` and player file, on the pages Display, Graphics, HDR (Windows only), Gameplay, Controls and Cheats. The same chord, **B** or **Escape** closes it.
 
 - A setting the game reads while running applies at once, the same way PLAY applies it. A setting ReXGlue only takes after a restart shows "Some changes apply after a restart" and **Y** (controller) or **R** (keyboard) saves and restarts the game once, in a new window, skipping the launcher (`--gw2_skip_launcher=true`), the same relaunch PLAY uses for a window or graphics card change. Closing the menu always saves the pending settings.
 - Window size, Monitor, VSync, Aspect Ratio and Graphics card are launcher-only: they need a new window or process before the launcher's own placement and device selection run again, so the Display and Graphics pages leave them out and name them in a note instead of offering them live.
 - Controller: D-pad, left stick or arrow keys move; **A** or Enter changes the row's value and wraps back to the first choice; **◄ ►** step it one at a time; **LB**/**RB** or **Q**/**E** (or Tab) change page.
-- L3 and R3 are hidden from the game for as long as they are held together, in the same hook that reads the controller's buttons, so the chord that opens or closes the menu never also reaches gameplay.
+- With **Options menu controller shortcut** Off (`gw2_options_menu_combo = false`), L3 + R3 neither opens nor closes the menu and both buttons reach the game as usual; F1, B and Escape still work. The setting applies at once from the launcher or the in-game Controls page.
+- L3 and R3 are hidden from the game for as long as they are held together (while the shortcut is On), in the same hook that reads the controller's buttons, so the chord that opens or closes the menu never also reaches gameplay.
 - While open, the menu holds the game's controller and keyboard input (as the Cheats menu does) and broadcasts the system-UI notification the Xbox 360 guide uses, so the game pauses. The Options menu, the Cheats menu and the achievements overlay are mutually exclusive: none of them opens while another is up.
 
 ## Controls
@@ -165,6 +166,7 @@ The game side of each cheat is in [cheats.md](cheats.md).
 - Controller: automatic, with no setup. Any controller SDL recognizes navigates the launcher.
 - Keyboard: On or Off (default Off), the `mnk_mode` cvar ("Use the keyboard for gameplay controls together with the controller").
 - Vibration: Off or On (default Off), the `gw2_vibration` cvar ("Controller rumble"). Off sends no rumble to the controller, and turning it Off while playing stops any rumble in progress. There is no strength setting. When On, the controller vibrates for bombs, deaths, respawns, game over, extra lives, extra bombs, shield hits, the King zone, Gravity Well explosions and overloads, and gate crossings. Rumble goes through ReXGlue's input system on Windows and Linux; it has been tested on a physical controller on Windows only.
+- Options menu controller shortcut: On or Off (default On), the `gw2_options_menu_combo` cvar ("Press L3 + R3 together to open the in-game Options menu. F1 always works."). Off stops L3 + R3 from opening or closing the in-game Options menu and passes both buttons to the game; F1 still opens it. Also on the in-game Options menu's Controls page.
 - Keyboard controls: one row per Xbox pad action, each showing the current binding and a **Reset to defaults** row. Click a row, press the new key, and Esc cancels; a key the port already uses (F2, F3, F4, F7, F10, F11, F12, Escape, Backtick) is refused. Edits stay pending until Save or PLAY, like every other setting. Multiple keys are listed as "A or B".
 
 ## Achievements
